@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandip Dixit - Product Leader Profile</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+            background: #fafafa;
+            color: #1d1d1f;
+            padding: 30px 20px;
+            line-height: 1.4;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #d2d2d7;
+        }
+
+        .header h1 {
+            font-size: 40px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+            color: #1d1d1f;
+        }
+
+        .header .subtitle {
+            font-size: 17px;
+            color: #6e6e73;
+            font-weight: 400;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e8e8ed;
+        }
+
+        .card h2 {
+            font-size: 17px;
+            margin-bottom: 16px;
+            color: #1d1d1f;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .impact-item {
+            background: #f5f5f7;
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .impact-value {
+            font-size: 32px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+        }
+
+        .impact-label {
+            font-size: 13px;
+            color: #6e6e73;
+            font-weight: 400;
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f5f5f7;
+        }
+
+        .skill-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .skill-name {
+            font-size: 14px;
+            color: #1d1d1f;
+            font-weight: 500;
+        }
+
+        .skill-rating {
+            display: flex;
+            gap: 4px;
+        }
+
+        .skill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #d2d2d7;
+        }
+
+        .skill-dot.active {
+            background: #1d1d1f;
+        }
+
+        .testimonial {
+            background: #f5f5f7;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border-left: 2px solid #1d1d1f;
+        }
+
+        .testimonial:last-child {
+            margin-bottom: 0;
+        }
+
+        .testimonial-text {
+            font-size: 13px;
+            color: #1d1d1f;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .testimonial-author {
+            font-size: 12px;
+            color: #6e6e73;
+            font-weight: 500;
+        }
+
+        .testimonial-title {
+            font-size: 11px;
+            color: #86868b;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 200px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .two-col {
+            grid-column: span 2;
+        }
+
+        .competency-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .competency {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .competency-label {
+            font-size: 13px;
+            color: #1d1d1f;
+            font-weight: 500;
+            min-width: 140px;
+        }
+
+        .competency-bar-container {
+            flex: 1;
+            height: 6px;
+            background: #e8e8ed;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .competency-bar {
+            height: 100%;
+            background: #1d1d1f;
+            border-radius: 3px;
+            transition: width 1s ease-out;
+        }
+
+        .competency-value {
+            font-size: 13px;
+            color: #6e6e73;
+            font-weight: 600;
+            min-width: 32px;
+            text-align: right;
+        }
+
+        .archetype-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .archetype {
+            background: #f5f5f7;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .archetype-score {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+        }
+
+        .archetype-label {
+            font-size: 12px;
+            color: #6e6e73;
+            font-weight: 500;
+        }
+
+        .kpi-section {
+            background: #1d1d1f;
+            color: #f5f5f7;
+            padding: 32px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .kpi-section h2 {
+            color: #f5f5f7;
+            font-size: 24px;
+            margin-bottom: 24px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .kpi-item {
+            border-right: 1px solid #424245;
+        }
+
+        .kpi-item:last-child {
+            border-right: none;
+        }
+
+        .kpi-value {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .kpi-label {
+            font-size: 13px;
+            color: #a1a1a6;
+            font-weight: 400;
+        }
+
+        .testimonials-compact {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 968px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .two-col {
+                grid-column: span 1;
+            }
+            
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .testimonials-compact {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .metric-comparison {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f7;
+        }
+
+        .metric-comparison:last-child {
+            border-bottom: none;
+        }
+
+        .metric-label-small {
+            font-size: 13px;
+            color: #1d1d1f;
+            font-weight: 500;
+        }
+
+        .metric-bars {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            margin: 0 16px;
+        }
+
+        .metric-bar-small {
+            height: 24px;
+            background: #f5f5f7;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #1d1d1f;
+            font-weight: 600;
+        }
+
+        .metric-bar-small.primary {
+            background: #1d1d1f;
+            color: #fff;
+        }
+
+        .philosophy-compact {
+            background: #f5f5f7;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #e8e8ed;
+        }
+
+        .philosophy-compact h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1d1d1f;
+        }
+
+        .philosophy-compact p {
+            font-size: 14px;
+            color: #1d1d1f;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Sandip Dixit</h1>
+            <p class="subtitle">Cross-Industry Product Leader | Healthcare & CPG</p>
+        </div>
+
+        <!-- KPI Section -->
+        <div class="kpi-section full-width" style="margin-bottom: 16px;">
+            <h2>Proven Impact</h2>
+            <div class="kpi-grid">
+                <div class="kpi-item">
+                    <div class="kpi-value">152%</div>
+                    <div class="kpi-label">Net Revenue Retention</div>
+                </div>
+                <div class="kpi-item">
+                    <div class="kpi-value">$20M+</div>
+                    <div class="kpi-label">ARR Scaled</div>
+                </div>
+                <div class="kpi-item">
+                    <div class="kpi-value">0→30</div>
+                    <div class="kpi-label">Team Built</div>
+                </div>
+                <div class="kpi-item">
+                    <div class="kpi-value">40x</div>
+                    <div class="kpi-label">Customer Growth</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- Core Competencies -->
+            <div class="card">
+                <h2>Core Competencies</h2>
+                <div class="competency-bars">
+                    <div class="competency">
+                        <span class="competency-label">Strategic Vision</span>
+                        <div class="competency-bar-container">
+                            <div class="competency-bar" style="width: 95%"></div>
+                        </div>
+                        <span class="competency-value">95</span>
+                    </div>
+                    <div class="competency">
+                        <span class="competency-label">Execution</span>
+                        <div class="competency-bar-container">
+                            <div class="competency-bar" style="width: 92%"></div>
+                        </div>
+                        <span class="competency-value">92</span>
+                    </div>
+                    <div class="competency">
+                        <span class="competency-label">Business Acumen</span>
+                        <div class="competency-bar-container">
+                            <div class="competency-bar" style="width: 94%"></div>
+                        </div>
+                        <span class="competency-value">94</span>
+                    </div>
+                    <div class="competency">
+                        <span class="competency-label">Technical Depth</span>
+                        <div class="competency-bar-container">
+                            <div class="competency-bar" style="width: 88%"></div>
+                        </div>
+                        <span class="competency-value">88</span>
+                    </div>
+                    <div class="competency">
+                        <span class="competency-label">Data Science</span>
+                        <div class="competency-bar-container">
+                            <div class="competency-bar" style="width: 90%"></div>
+                        </div>
+                        <span class="competency-value">90</span>
+                    </div>
+                    <div class="competency">
+                        <span class="competency-label">Team Leadership</span>
+                        <div class="competency-bar-container">
+                            <div class="competency-bar" style="width: 91%"></div>
+                        </div>
+                        <span class="competency-value">91</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Domain Expertise -->
+            <div class="card">
+                <h2>Domain Expertise</h2>
+                <div style="margin-top: 8px;">
+                    <div class="skill-item">
+                        <span class="skill-name">Healthcare AI/ML</span>
+                        <div class="skill-rating">
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">CPG Optimization</span>
+                        <div class="skill-rating">
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Platform Architecture</span>
+                        <div class="skill-rating">
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Agentic Systems</span>
+                        <div class="skill-rating">
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Revenue Operations</span>
+                        <div class="skill-rating">
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Go-to-Market</span>
+                        <div class="skill-rating">
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leadership Archetype -->
+            <div class="card">
+                <h2>Leadership Style</h2>
+                <div class="archetype-grid">
+                    <div class="archetype">
+                        <div class="archetype-score">95%</div>
+                        <div class="archetype-label">Strategist</div>
+                    </div>
+                    <div class="archetype">
+                        <div class="archetype-score">92%</div>
+                        <div class="archetype-label">Executor</div>
+                    </div>
+                    <div class="archetype">
+                        <div class="archetype-score">98%</div>
+                        <div class="archetype-label">Systems Thinker</div>
+                    </div>
+                    <div class="archetype">
+                        <div class="archetype-score">94%</div>
+                        <div class="archetype-label">Growth Driver</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Metrics vs Industry -->
+        <div class="grid" style="margin-top: 16px;">
+            <div class="card two-col">
+                <h2>Performance vs. Industry Benchmarks</h2>
+                <div>
+                    <div class="metric-comparison">
+                        <span class="metric-label-small">NRR Achievement</span>
+                        <div class="metric-bars">
+                            <div class="metric-bar-small primary" style="width: 152px;">You: 152%</div>
+                            <div class="metric-bar-small" style="width: 110px;">Industry: 110%</div>
+                        </div>
+                    </div>
+                    <div class="metric-comparison">
+                        <span class="metric-label-small">ARR Growth</span>
+                        <div class="metric-bars">
+                            <div class="metric-bar-small primary" style="width: 140px;">You: 240%</div>
+                            <div class="metric-bar-small" style="width: 80px;">Industry: 120%</div>
+                        </div>
+                    </div>
+                    <div class="metric-comparison">
+                        <span class="metric-label-small">Customer Expansion</span>
+                        <div class="metric-bars">
+                            <div class="metric-bar-small primary" style="width: 160px;">You: 40x</div>
+                            <div class="metric-bar-small" style="width: 60px;">Industry: 3x</div>
+                        </div>
+                    </div>
+                    <div class="metric-comparison">
+                        <span class="metric-label-small">Platform Uptime</span>
+                        <div class="metric-bars">
+                            <div class="metric-bar-small primary" style="width: 120px;">You: 99.7%</div>
+                            <div class="metric-bar-small" style="width: 100px;">Industry: 99.5%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Product Velocity</h2>
+                <div class="impact-grid">
+                    <div class="impact-item">
+                        <div class="impact-value">15</div>
+                        <div class="impact-label">Products Shipped</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">$2B+</div>
+                        <div class="impact-label">Operations Managed</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">$2.1M</div>
+                        <div class="impact-label">Annual Cost Savings</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">30%</div>
+                        <div class="impact-label">MoM Improvement</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Founder & Leadership Testimonials -->
+        <div class="grid" style="margin-top: 16px;">
+            <div class="card full-width">
+                <h2>Trusted by Founders & Directors</h2>
+                <div class="testimonials-compact">
+                    <div class="testimonial">
+                        <div class="testimonial-text">"Passionate techno-functional resource with strategic engagement capabilities. Led complex problem spaces leveraging big data, ML techniques, and KPIs. Deadline-focused with energetic analytical approach to problem solving."</div>
+                        <div class="testimonial-author">Mayur Trivedi</div>
+                        <div class="testimonial-title">CSM® || SFC, Senior to Sandip</div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-text">"Ambitious individual with hunger to learn. Impressive ownership and responsibility. Potentially good analyst who understood business insights without being told. Great potential for success in any role."</div>
+                        <div class="testimonial-author">Prajwal Rao</div>
+                        <div class="testimonial-title">Associate Director - Product @Emeritus, Senior to Sandip</div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-text">"Excellent resource in advanced business analytics and modeling. Genius in solving real-time cases and scenarios. Analytical reports with highest standards. Hardworking and dedicated—will complete projects in given period."</div>
+                        <div class="testimonial-author">Butchi Babu Muvva PhD</div>
+                        <div class="testimonial-title">Professor & Director | AI Community Lead, Sandip's Teacher</div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-text">"Proactive analyst who understands entire value chain in Business Analytics. Brings good value across ETL, Data modeling and visualization, particularly in marketing analytics. Great asset to any team."</div>
+                        <div class="testimonial-author">Ashutosh Zawar</div>
+                        <div class="testimonial-title">Co-Founder & CEO at Datachamps, Managed Sandip Directly</div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-text">"Smartest person I've worked with. Extremely hardworking with analytical knowledge and problem-solving capability that left me speechless. Most talented artist with zeal towards achieving goals."</div>
+                        <div class="testimonial-author">Vinutha Shriyan</div>
+                        <div class="testimonial-title">Key Account & Project Management Professional, 6+ Years Experience</div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-text">"Mastered the art of process simplification. Straight to the point, highlights pitfalls that may arise. Strong business acumen and hands-on expertise in Time series concepts providing foundation for forecasting challenges."</div>
+                        <div class="testimonial-author">Saubhagya Verma</div>
+                        <div class="testimonial-title">Senior Analytics Consultant @Quantzig, Data Science @Woolf, Senior to Sandip</div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-text">"Dedicated, committed, hardworking individual who puts 100% effort. Demonstrated good analytical and technical skills. Executed projects successfully in DBMS, Data Mining, Application of Business Analytics and Big data Technologies."</div>
+                        <div class="testimonial-author">Vijay Narasimhamurthy</div>
+                        <div class="testimonial-title">Founder at Institute Of Advanced Computing Technology, Sandip's Teacher</div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-text">"Very hardworking business analyst with very good understanding of various competitive business model strategies. Worked on multiple projects together successfully."</div>
+                        <div class="testimonial-author">Alok Kumar</div>
+                        <div class="testimonial-title">Curating WallsToHome Interiors, Managed Sandip Directly</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Philosophy -->
+        <div class="philosophy-compact" style="margin-top: 16px;">
+            <h3>Product Philosophy</h3>
+            <p>I don't build products that can be replaced. I build autonomous systems with compounding intelligence where each customer multiplies value for all others. Traditional product leaders optimize for feature velocity—I optimize for unit economics that improve with scale and create moats measured in years of institutional memory. The difference between good and exceptional product leadership isn't shipping faster—it's building systems that become irreplaceable.</p>
+        </div>
+    </div>
+</body>
+</html>
