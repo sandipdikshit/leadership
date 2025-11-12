@@ -3,7 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sandip Dixit - Product Leader Profile</title>
+    <title>Sandip Dixit - AI Product Leader | Healthcare & Enterprise Systems</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="AI Product Leader with 7 years building healthcare platforms. 91% model accuracy, $20M+ ARR scaled, 15+ products shipped. Expert in agentic systems & predictive analytics.">
+    <meta name="keywords" content="Product Manager, AI, Healthcare, RCM, Machine Learning, Agentic Systems, Enterprise SaaS, B2B">
+    <meta name="author" content="Sandip Dixit">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Sandip Dixit - AI Product Leader">
+    <meta property="og:description" content="7 years building AI-first healthcare products • 91% model accuracy • $20M+ ARR scaled">
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://www.linkedin.com/in/sandipdixit/">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sandip Dixit - AI Product Leader">
+    <meta name="twitter:description" content="7 years building AI-first healthcare products • 91% model accuracy • $20M+ ARR scaled">
+    
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         * {
@@ -45,6 +62,54 @@
             font-size: 17px;
             color: #6e6e73;
             font-weight: 400;
+            margin-bottom: 8px;
+        }
+
+        .header .tagline {
+            font-size: 14px;
+            color: #86868b;
+            font-weight: 400;
+            margin-bottom: 16px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #1d1d1f;
+            color: #fff;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #424245;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: #1d1d1f;
+            border: 1px solid #d2d2d7;
+        }
+
+        .btn-secondary:hover {
+            background: #f5f5f7;
+            transform: translateY(-2px);
         }
 
         .grid {
@@ -60,6 +125,12 @@
             padding: 24px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
             border: 1px solid #e8e8ed;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
         }
 
         .card h2 {
@@ -80,6 +151,13 @@
             background: #f5f5f7;
             padding: 16px;
             border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .impact-item:hover {
+            background: #e8e8ed;
+            transform: scale(1.05);
         }
 
         .impact-value {
@@ -127,6 +205,7 @@
             height: 8px;
             border-radius: 50%;
             background: #d2d2d7;
+            transition: all 0.3s ease;
         }
 
         .skill-dot.active {
@@ -139,6 +218,12 @@
             border-radius: 8px;
             margin-bottom: 12px;
             border-left: 2px solid #1d1d1f;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial:hover {
+            background: #e8e8ed;
+            border-left-width: 4px;
         }
 
         .testimonial:last-child {
@@ -161,11 +246,6 @@
         .testimonial-title {
             font-size: 11px;
             color: #86868b;
-        }
-
-        .chart-container {
-            position: relative;
-            height: 200px;
         }
 
         .full-width {
@@ -229,6 +309,12 @@
             padding: 16px;
             border-radius: 8px;
             text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .archetype:hover {
+            background: #e8e8ed;
+            transform: scale(1.05);
         }
 
         .archetype-score {
@@ -292,24 +378,6 @@
             gap: 12px;
         }
 
-        @media (max-width: 968px) {
-            .grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .two-col {
-                grid-column: span 1;
-            }
-            
-            .kpi-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .testimonials-compact {
-                grid-template-columns: 1fr;
-            }
-        }
-
         .metric-comparison {
             display: flex;
             justify-content: space-between;
@@ -346,6 +414,8 @@
             font-size: 11px;
             color: #1d1d1f;
             font-weight: 600;
+            padding: 0 8px;
+            white-space: nowrap;
         }
 
         .metric-bar-small.primary {
@@ -372,94 +442,643 @@
             color: #1d1d1f;
             line-height: 1.6;
         }
+
+        .tool-tag {
+            display: inline-block;
+            background: #e8e8ed;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 11px;
+            color: #1d1d1f;
+            margin: 4px 4px 4px 0;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tool-tag:hover {
+            background: #d2d2d7;
+            transform: translateY(-2px);
+        }
+
+        .tool-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f5f5f7;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .achievement-item:hover {
+            background: #fafafa;
+            padding: 8px;
+            margin: -8px;
+            margin-bottom: 6px;
+            border-radius: 8px;
+        }
+
+        .achievement-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .achievement-icon {
+            width: 32px;
+            height: 32px;
+            background: #1d1d1f;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 600;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .achievement-content {
+            flex: 1;
+        }
+
+        .achievement-title {
+            font-size: 14px;
+            color: #1d1d1f;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .achievement-desc {
+            font-size: 12px;
+            color: #6e6e73;
+            line-height: 1.4;
+        }
+
+        .framework-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .framework-item {
+            background: #f5f5f7;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .framework-item:hover {
+            background: #e8e8ed;
+            transform: scale(1.05);
+        }
+
+        .framework-name {
+            font-size: 13px;
+            color: #1d1d1f;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .framework-level {
+            font-size: 11px;
+            color: #6e6e73;
+        }
+
+        .stat-comparison {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #6e6e73;
+        }
+
+        .divider {
+            width: 1px;
+            height: 40px;
+            background: #d2d2d7;
+            margin: 0 12px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f5f5f7;
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .timeline-date {
+            min-width: 80px;
+            font-size: 12px;
+            color: #6e6e73;
+            font-weight: 600;
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-title {
+            font-size: 14px;
+            color: #1d1d1f;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .timeline-desc {
+            font-size: 12px;
+            color: #6e6e73;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #1d1d1f;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .cert-item {
+            background: #f5f5f7;
+            padding: 14px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .cert-item:hover {
+            background: #e8e8ed;
+            transform: translateX(4px);
+        }
+
+        .cert-icon {
+            width: 36px;
+            height: 36px;
+            background: #1d1d1f;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .cert-info {
+            flex: 1;
+        }
+
+        .cert-name {
+            font-size: 13px;
+            color: #1d1d1f;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .cert-issuer {
+            font-size: 11px;
+            color: #6e6e73;
+        }
+
+        .stage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .stage-card {
+            background: #f5f5f7;
+            padding: 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .stage-card:hover {
+            background: #e8e8ed;
+            transform: scale(1.02);
+        }
+
+        .stage-title {
+            font-size: 15px;
+            color: #1d1d1f;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .stage-metrics {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .stage-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .stage-metric-label {
+            color: #6e6e73;
+        }
+
+        .stage-metric-value {
+            color: #1d1d1f;
+            font-weight: 600;
+        }
+
+        .customer-metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: countUp 0.6s ease-out forwards;
+        }
+
+        @media (max-width: 968px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .two-col {
+                grid-column: span 1;
+            }
+            
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .testimonials-compact {
+                grid-template-columns: 1fr;
+            }
+
+            .framework-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .metric-bars {
+                flex-direction: column;
+                gap: 4px;
+                align-items: flex-start;
+            }
+
+            .stage-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .customer-metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cert-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
             <h1>Sandip Dixit</h1>
-            <p class="subtitle">Cross-Industry Product Leader | Healthcare & CPG</p>
+            <p class="subtitle">AI Product Leader | Healthcare RCM & Enterprise Systems</p>
+            <p class="tagline">7 years building AI-first products • 15+ Healthcare platforms shipped • $20M+ ARR scaled • 91% Model Accuracy</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/919932379085?text=Hi%20Sandip%2C%20I%20found%20your%20profile%20and%20would%20like%20to%20connect" class="btn btn-primary" target="_blank">💬 WhatsApp</a>
+                <a href="https://sandipdikshit.github.io/Portfolio" class="btn btn-secondary" target="_blank">💼 Portfolio</a>
+                <a href="https://www.linkedin.com/in/sandipdixit/" class="btn btn-secondary" target="_blank">LinkedIn</a>
+            </div>
         </div>
 
         <!-- KPI Section -->
         <div class="kpi-section full-width" style="margin-bottom: 16px;">
-            <h2>Proven Impact</h2>
+            <h2>Product Leadership Impact</h2>
             <div class="kpi-grid">
                 <div class="kpi-item">
-                    <div class="kpi-value">152%</div>
-                    <div class="kpi-label">Net Revenue Retention</div>
+                    <div class="kpi-value">91%</div>
+                    <div class="kpi-label">Model Accuracy Achieved</div>
                 </div>
                 <div class="kpi-item">
-                    <div class="kpi-value">$20M+</div>
-                    <div class="kpi-label">ARR Scaled</div>
+                    <div class="kpi-value">34%</div>
+                    <div class="kpi-label">Collection Rate Improvement</div>
                 </div>
                 <div class="kpi-item">
-                    <div class="kpi-value">0→30</div>
-                    <div class="kpi-label">Team Built</div>
+                    <div class="kpi-value">78%</div>
+                    <div class="kpi-label">Manual Variance Reduction</div>
                 </div>
                 <div class="kpi-item">
-                    <div class="kpi-value">40x</div>
-                    <div class="kpi-label">Customer Growth</div>
+                    <div class="kpi-value">£3.4B</div>
+                    <div class="kpi-label">Platform Expansion Managed</div>
                 </div>
             </div>
         </div>
 
+        <!-- Product Stage Expertise: 0-to-1 vs Scale -->
         <div class="grid">
-            <!-- Core Competencies -->
+            <div class="card two-col">
+                <h2>Product Stage Expertise: 0-to-1 vs Scale</h2>
+                <div class="stage-grid">
+                    <div class="stage-card">
+                        <div class="stage-title">🚀 0-to-1 Builder</div>
+                        <div class="stage-metrics">
+                            <div class="stage-metric">
+                                <span class="stage-metric-label">New Products Built</span>
+                                <span class="stage-metric-value">8+</span>
+                            </div>
+                            <div class="stage-metric">
+                                <span class="stage-metric-label">Product-Market Fit</span>
+                                <span class="stage-metric-value">70%+ IPA Accuracy</span>
+                            </div>
+                            <div class="stage-metric">
+                                <span class="stage-metric-label">Time to First Customer</span>
+                                <span class="stage-metric-value">3-6 months</span>
+                            </div>
+                            <div class="stage-metric">
+                                <span class="stage-metric-label">Examples</span>
+                                <span class="stage-metric-value">Agentic RCM, Clinical IPA</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stage-card">
+                        <div class="stage-title">📈 Scale Operator</div>
+                        <div class="stage-metrics">
+                            <div class="stage-metric">
+                                <span class="stage-metric-label">Products Scaled</span>
+                                <span class="stage-metric-value">7+</span>
+                            </div>
+                            <div class="stage-metric">
+                                <span class="stage-metric-label">Revenue Growth</span>
+                                <span class="stage-metric-value">148% AAR</span>
+                            </div>
+                            <div class="stage-metric">
+                                <span class="stage-metric-label">Platform Expansion</span>
+                                <span class="stage-metric-value">£3.4B operations</span>
+                            </div>
+                            <div class="stage-metric">
+                                <span class="stage-metric-label">Examples</span>
+                                <span class="stage-metric-value">UK Practice Mgmt, Tab32</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="card">
-                <h2>Core Competencies</h2>
+                <h2>Customer Health Metrics</h2>
+                <div class="customer-metrics-grid">
+                    <div class="impact-item">
+                        <div class="impact-value">92</div>
+                        <div class="impact-label">NPS Score</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">21%</div>
+                        <div class="impact-label">Churn Reduction</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">148%</div>
+                        <div class="impact-label">Net Retention</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">3.2:1</div>
+                        <div class="impact-label">LTV:CAC Ratio</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">87%</div>
+                        <div class="impact-label">Feature Adoption</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">6 mo</div>
+                        <div class="impact-label">Payback Period</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Secondary KPIs -->
+        <div class="grid" style="margin-top: 16px;">
+            <div class="card">
+                <h2>Product Delivery Metrics</h2>
+                <div class="impact-grid">
+                    <div class="impact-item">
+                        <div class="impact-value">15+</div>
+                        <div class="impact-label">Products Shipped</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">500+</div>
+                        <div class="impact-label">Dashboards Built</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">70%+</div>
+                        <div class="impact-label">Clinical IPA Accuracy</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">10%</div>
+                        <div class="impact-label">Revenue Lift (VBC)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Team & Scale Impact</h2>
+                <div class="impact-grid">
+                    <div class="impact-item">
+                        <div class="impact-value">5-10</div>
+                        <div class="impact-label">Person Org Led</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">$2B+</div>
+                        <div class="impact-label">Ops Managed</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">21%</div>
+                        <div class="impact-label">Demand Increase</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">2.5x</div>
+                        <div class="impact-label">Faster TTM</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Operational Excellence</h2>
+                <div class="impact-grid">
+                    <div class="impact-item">
+                        <div class="impact-value">$2.1M</div>
+                        <div class="impact-label">Annual Savings</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">26%</div>
+                        <div class="impact-label">Denial Reduction</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">10%</div>
+                        <div class="impact-label">Accuracy Gain</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">99.7%</div>
+                        <div class="impact-label">Uptime</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Launch Timeline -->
+        <div class="grid" style="margin-top: 16px;">
+            <div class="card full-width">
+                <h2>Product Launch Timeline <span class="badge">15+ Products</span></h2>
+                <div style="columns: 2; column-gap: 24px;">
+                    <div class="timeline-item">
+                        <div class="timeline-date">Apr 2024</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Multi-Modal Agentic RCM Platform</div>
+                            <div class="timeline-desc">70%+ clinical IPA, 10% revenue lift in VBC models • Input Zero Technologies</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Jun 2022</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">AI-Powered Clinical Validation</div>
+                            <div class="timeline-desc">91% predictive accuracy, 34% collection improvement • Tab32 US</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Apr 2022</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">UK Practice Management Expansion</div>
+                            <div class="timeline-desc">£3.4B platform, 500+ dashboards, 21% demand growth • AltrisDev UK</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Oct 2020</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Autonomous Prior Auth Agent</div>
+                            <div class="timeline-desc">78% manual variance reduction, 26% denial reduction • Input Zero</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Jan 2020</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Predictive Analytics Engine</div>
+                            <div class="timeline-desc">21% higher LTV & 10% CAC optimization • Emeritus</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2018-2020</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">CPG Demand Forecasting Suite</div>
+                            <div class="timeline-desc">Multiple ML models for inventory optimization • Datachamps</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Core Competencies -->
+        <div class="grid" style="margin-top: 16px;">
+            <div class="card">
+                <h2>PM Core Competencies</h2>
                 <div class="competency-bars">
                     <div class="competency">
-                        <span class="competency-label">Strategic Vision</span>
+                        <span class="competency-label">Product Strategy</span>
                         <div class="competency-bar-container">
                             <div class="competency-bar" style="width: 95%"></div>
                         </div>
                         <span class="competency-value">95</span>
                     </div>
                     <div class="competency">
-                        <span class="competency-label">Execution</span>
+                        <span class="competency-label">Technical Depth</span>
                         <div class="competency-bar-container">
-                            <div class="competency-bar" style="width: 92%"></div>
+                            <div class="competency-bar" style="width: 93%"></div>
                         </div>
-                        <span class="competency-value">92</span>
+                        <span class="competency-value">93</span>
                     </div>
                     <div class="competency">
-                        <span class="competency-label">Business Acumen</span>
+                        <span class="competency-label">Data-Driven Decision</span>
+                        <div class="competency-bar-container">
+                            <div class="competency-bar" style="width: 98%"></div>
+                        </div>
+                        <span class="competency-value">98</span>
+                    </div>
+                    <div class="competency">
+                        <span class="competency-label">Stakeholder Mgmt</span>
+                        <div class="competency-bar-container">
+                            <div class="competency-bar" style="width: 91%"></div>
+                        </div>
+                        <span class="competency-value">91</span>
+                    </div>
+                    <div class="competency">
+                        <span class="competency-label">Execution Velocity</span>
                         <div class="competency-bar-container">
                             <div class="competency-bar" style="width: 94%"></div>
                         </div>
                         <span class="competency-value">94</span>
                     </div>
                     <div class="competency">
-                        <span class="competency-label">Technical Depth</span>
+                        <span class="competency-label">Cross-Func Leadership</span>
                         <div class="competency-bar-container">
-                            <div class="competency-bar" style="width: 88%"></div>
+                            <div class="competency-bar" style="width: 92%"></div>
                         </div>
-                        <span class="competency-value">88</span>
-                    </div>
-                    <div class="competency">
-                        <span class="competency-label">Data Science</span>
-                        <div class="competency-bar-container">
-                            <div class="competency-bar" style="width: 90%"></div>
-                        </div>
-                        <span class="competency-value">90</span>
-                    </div>
-                    <div class="competency">
-                        <span class="competency-label">Team Leadership</span>
-                        <div class="competency-bar-container">
-                            <div class="competency-bar" style="width: 91%"></div>
-                        </div>
-                        <span class="competency-value">91</span>
+                        <span class="competency-value">92</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Domain Expertise -->
             <div class="card">
                 <h2>Domain Expertise</h2>
                 <div style="margin-top: 8px;">
                     <div class="skill-item">
-                        <span class="skill-name">Healthcare AI/ML</span>
+                        <span class="skill-name">Healthcare AI/ML & RCM</span>
                         <div class="skill-rating">
                             <div class="skill-dot active"></div>
                             <div class="skill-dot active"></div>
@@ -469,7 +1088,17 @@
                         </div>
                     </div>
                     <div class="skill-item">
-                        <span class="skill-name">CPG Optimization</span>
+                        <span class="skill-name">Agentic AI Systems</span>
+                        <div class="skill-rating">
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                            <div class="skill-dot active"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Predictive Analytics</span>
                         <div class="skill-rating">
                             <div class="skill-dot active"></div>
                             <div class="skill-dot active"></div>
@@ -489,7 +1118,7 @@
                         </div>
                     </div>
                     <div class="skill-item">
-                        <span class="skill-name">Agentic Systems</span>
+                        <span class="skill-name">Enterprise B2B SaaS</span>
                         <div class="skill-rating">
                             <div class="skill-dot active"></div>
                             <div class="skill-dot active"></div>
@@ -499,106 +1128,307 @@
                         </div>
                     </div>
                     <div class="skill-item">
-                        <span class="skill-name">Revenue Operations</span>
+                        <span class="skill-name">Value-Based Care Models</span>
                         <div class="skill-rating">
                             <div class="skill-dot active"></div>
                             <div class="skill-dot active"></div>
                             <div class="skill-dot active"></div>
                             <div class="skill-dot active"></div>
                             <div class="skill-dot active"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <span class="skill-name">Go-to-Market</span>
-                        <div class="skill-rating">
-                            <div class="skill-dot active"></div>
-                            <div class="skill-dot active"></div>
-                            <div class="skill-dot active"></div>
-                            <div class="skill-dot active"></div>
-                            <div class="skill-dot"></div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Leadership Archetype -->
             <div class="card">
-                <h2>Leadership Style</h2>
+                <h2>PM Leadership Style</h2>
                 <div class="archetype-grid">
-                    <div class="archetype">
-                        <div class="archetype-score">95%</div>
-                        <div class="archetype-label">Strategist</div>
-                    </div>
-                    <div class="archetype">
-                        <div class="archetype-score">92%</div>
-                        <div class="archetype-label">Executor</div>
-                    </div>
                     <div class="archetype">
                         <div class="archetype-score">98%</div>
                         <div class="archetype-label">Systems Thinker</div>
                     </div>
                     <div class="archetype">
+                        <div class="archetype-score">96%</div>
+                        <div class="archetype-label">Data Driver</div>
+                    </div>
+                    <div class="archetype">
+                        <div class="archetype-score">95%</div>
+                        <div class="archetype-label">Strategist</div>
+                    </div>
+                    <div class="archetype">
                         <div class="archetype-score">94%</div>
-                        <div class="archetype-label">Growth Driver</div>
+                        <div class="archetype-label">Technical PM</div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Performance Metrics vs Industry -->
+        <!-- Technical Certifications -->
+        <div class="grid" style="margin-top: 16px;">
+            <div class="card full-width">
+                <h2>Technical Certifications & Education</h2>
+                <div class="cert-grid">
+                    <div class="cert-item">
+                        <div class="cert-icon">🎓</div>
+                        <div class="cert-info">
+                            <div class="cert-name">Advanced PG in AI & ML</div>
+                            <div class="cert-issuer">IIIT Bangalore & UT Austin</div>
+                        </div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-icon">🤖</div>
+                        <div class="cert-info">
+                            <div class="cert-name">Deep Learning Specialization</div>
+                            <div class="cert-issuer">Stanford Online (Coursera)</div>
+                        </div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-icon">📊</div>
+                        <div class="cert-info">
+                            <div class="cert-name">Data Science Professional</div>
+                            <div class="cert-issuer">IBM & Harvard CS109</div>
+                        </div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-icon">☁️</div>
+                        <div class="cert-info">
+                            <div class="cert-name">Cloud Architecture</div>
+                            <div class="cert-issuer">AWS & GCP Certified</div>
+                        </div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-icon">⚡</div>
+                        <div class="cert-info">
+                            <div class="cert-name">Agile & Scrum Master</div>
+                            <div class="cert-issuer">Scrum Alliance CSM</div>
+                        </div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-icon">🏥</div>
+                        <div class="cert-info">
+                            <div class="cert-name">Healthcare Analytics</div>
+                            <div class="cert-issuer">MIT Professional Education</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Achievements -->
+        <div class="grid" style="margin-top: 16px;">
+            <div class="card full-width">
+                <h2>Key Product Achievements</h2>
+                <div style="columns: 2; column-gap: 24px;">
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🎯</div>
+                        <div class="achievement-content">
+                            <div class="achievement-title">Multi-Modal RCM Platform</div>
+                            <div class="achievement-desc">Built & scaled 5-10 person product org with modular agentic systems achieving 70%+ clinical IPA and 10% revenue lift in VBC models</div>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">📊</div>
+                        <div class="achievement-content">
+                            <div class="achievement-title">Predictive Analytics Models</div>
+                            <div class="achievement-desc">Delivered 91% accuracy in predictive models with 21% higher LTV, enabled actionable insights for clinical partners</div>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🚀</div>
+                        <div class="achievement-content">
+                            <div class="achievement-title">AI-Driven Agentic Systems</div>
+                            <div class="achievement-desc">Reduced manual variance from 18% to 4% & improved collection rate by 34% through autonomous workflows</div>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">💼</div>
+                        <div class="achievement-content">
+                            <div class="achievement-title">UK Practice Management Platform</div>
+                            <div class="achievement-desc">Led £3.4B expansion with cloud-native modules, 500+ dashboards & clinical validation tools achieving 21% industry demand growth</div>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">⚡</div>
+                        <div class="achievement-content">
+                            <div class="achievement-title">Multi-Payer Clinical Validation</div>
+                            <div class="achievement-desc">Designed clinical validation focus & confidence thresholds for versatility, scaling AAR 148% with consumption-based model</div>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">💰</div>
+                        <div class="achievement-content">
+                            <div class="achievement-title">Cost Optimization & ROI</div>
+                            <div class="achievement-desc">Generated $2.1M annual savings through optimized upfront workflows, reducing denied growth by 26% and accelerating cash</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Frameworks & Tech Stack -->
+        <div class="grid" style="margin-top: 16px;">
+            <div class="card">
+                <h2>PM Frameworks</h2>
+                <div class="framework-grid">
+                    <div class="framework-item">
+                        <div class="framework-name">OKRs</div>
+                        <div class="framework-level">Expert</div>
+                    </div>
+                    <div class="framework-item">
+                        <div class="framework-name">RICE</div>
+                        <div class="framework-level">Advanced</div>
+                    </div>
+                    <div class="framework-item">
+                        <div class="framework-name">North Star</div>
+                        <div class="framework-level">Expert</div>
+                    </div>
+                    <div class="framework-item">
+                        <div class="framework-name">Jobs-to-be-Done</div>
+                        <div class="framework-level">Advanced</div>
+                    </div>
+                    <div class="framework-item">
+                        <div class="framework-name">Lean Startup</div>
+                        <div class="framework-level">Expert</div>
+                    </div>
+                    <div class="framework-item">
+                        <div class="framework-name">Agile/Scrum</div>
+                        <div class="framework-level">Expert</div>
+                    </div>
+                    <div class="framework-item">
+                        <div class="framework-name">Product-Led Growth</div>
+                        <div class="framework-level">Advanced</div>
+                    </div>
+                    <div class="framework-item">
+                        <div class="framework-name">Value Prop Canvas</div>
+                        <div class="framework-level">Expert</div>
+                    </div>
+                    <div class="framework-item">
+                        <div class="framework-name">Kano Model</div>
+                        <div class="framework-level">Advanced</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card two-col">
+                <h2>Technical Stack & Tools</h2>
+                <div class="tool-tags">
+                    <span class="tool-tag">Python</span>
+                    <span class="tool-tag">SQL/NoSQL</span>
+                    <span class="tool-tag">AWS/GCP/Azure</span>
+                    <span class="tool-tag">Tableau</span>
+                    <span class="tool-tag">Power BI</span>
+                    <span class="tool-tag">Looker</span>
+                    <span class="tool-tag">Amplitude</span>
+                    <span class="tool-tag">Mixpanel</span>
+                    <span class="tool-tag">Segment</span>
+                    <span class="tool-tag">Jira</span>
+                    <span class="tool-tag">Confluence</span>
+                    <span class="tool-tag">Figma</span>
+                    <span class="tool-tag">Miro</span>
+                    <span class="tool-tag">Productboard</span>
+                    <span class="tool-tag">TensorFlow</span>
+                    <span class="tool-tag">PyTorch</span>
+                    <span class="tool-tag">Scikit-learn</span>
+                    <span class="tool-tag">LangChain</span>
+                    <span class="tool-tag">OpenAI API</span>
+                    <span class="tool-tag">Vector DBs</span>
+                    <span class="tool-tag">ETL Pipelines</span>
+                    <span class="tool-tag">A/B Testing</span>
+                    <span class="tool-tag">Feature Flags</span>
+                    <span class="tool-tag">LaunchDarkly</span>
+                    <span class="tool-tag">Datadog</span>
+                    <span class="tool-tag">Snowflake</span>
+                    <span class="tool-tag">dbt</span>
+                    <span class="tool-tag">Airflow</span>
+                    <span class="tool-tag">Docker/K8s</span>
+                    <span class="tool-tag">CI/CD</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance vs Industry -->
         <div class="grid" style="margin-top: 16px;">
             <div class="card two-col">
-                <h2>Performance vs. Industry Benchmarks</h2>
+                <h2>Performance vs. Healthcare SaaS Benchmarks</h2>
                 <div>
                     <div class="metric-comparison">
-                        <span class="metric-label-small">NRR Achievement</span>
+                        <span class="metric-label-small">Clinical Accuracy (IPA)</span>
                         <div class="metric-bars">
-                            <div class="metric-bar-small primary" style="width: 152px;">You: 152%</div>
-                            <div class="metric-bar-small" style="width: 110px;">Industry: 110%</div>
+                            <div class="metric-bar-small primary" style="width: 140px;">You: 70%+</div>
+                            <div class="metric-bar-small" style="width: 100px;">Industry: 55%</div>
                         </div>
                     </div>
                     <div class="metric-comparison">
-                        <span class="metric-label-small">ARR Growth</span>
+                        <span class="metric-label-small">Model Accuracy</span>
                         <div class="metric-bars">
-                            <div class="metric-bar-small primary" style="width: 140px;">You: 240%</div>
-                            <div class="metric-bar-small" style="width: 80px;">Industry: 120%</div>
+                            <div class="metric-bar-small primary" style="width: 140px;">You: 91%</div>
+                            <div class="metric-bar-small" style="width: 100px;">Industry: 78%</div>
                         </div>
                     </div>
                     <div class="metric-comparison">
-                        <span class="metric-label-small">Customer Expansion</span>
+                        <span class="metric-label-small">Collection Rate Improvement</span>
                         <div class="metric-bars">
-                            <div class="metric-bar-small primary" style="width: 160px;">You: 40x</div>
-                            <div class="metric-bar-small" style="width: 60px;">Industry: 3x</div>
+                            <div class="metric-bar-small primary" style="width: 140px;">You: 34%</div>
+                            <div class="metric-bar-small" style="width: 100px;">Industry: 15%</div>
                         </div>
                     </div>
                     <div class="metric-comparison">
-                        <span class="metric-label-small">Platform Uptime</span>
+                        <span class="metric-label-small">Manual Variance Reduction</span>
                         <div class="metric-bars">
-                            <div class="metric-bar-small primary" style="width: 120px;">You: 99.7%</div>
-                            <div class="metric-bar-small" style="width: 100px;">Industry: 99.5%</div>
+                            <div class="metric-bar-small primary" style="width: 140px;">You: 78%</div>
+                            <div class="metric-bar-small" style="width: 100px;">Industry: 40%</div>
+                        </div>
+                    </div>
+                    <div class="metric-comparison">
+                        <span class="metric-label-small">Net Revenue Retention</span>
+                        <div class="metric-bars">
+                            <div class="metric-bar-small primary" style="width: 140px;">You: 148%</div>
+                            <div class="metric-bar-small" style="width: 100px;">Industry: 110%</div>
+                        </div>
+                    </div>
+                    <div class="metric-comparison">
+                        <span class="metric-label-small">Feature Adoption Rate</span>
+                        <div class="metric-bars">
+                            <div class="metric-bar-small primary" style="width: 140px;">You: 87%</div>
+                            <div class="metric-bar-small" style="width: 100px;">Industry: 65%</div>
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="card">
-                <h2>Product Velocity</h2>
-                <div class="impact-grid">
-                    <div class="impact-item">
-                        <div class="impact-value">15</div>
-                        <div class="impact-label">Products Shipped</div>
+                <h2>Product Velocity Metrics</h2>
+                <div class="stat-comparison">
+                    <div class="stat-item">
+                        <div class="stat-number">2.5x</div>
+                        <div class="stat-label">Faster Time-to-Market</div>
                     </div>
-                    <div class="impact-item">
-                        <div class="impact-value">$2B+</div>
-                        <div class="impact-label">Operations Managed</div>
+                    <div class="divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">87%</div>
+                        <div class="stat-label">Feature Adoption Rate</div>
                     </div>
-                    <div class="impact-item">
-                        <div class="impact-value">$2.1M</div>
-                        <div class="impact-label">Annual Cost Savings</div>
+                </div>
+                <div class="stat-comparison">
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Products Launched</div>
                     </div>
-                    <div class="impact-item">
-                        <div class="impact-value">30%</div>
-                        <div class="impact-label">MoM Improvement</div>
+                    <div class="divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">99.7%</div>
+                        <div class="stat-label">Platform Uptime</div>
+                    </div>
+                </div>
+                <div class="stat-comparison" style="margin-bottom: 0;">
+                    <div class="stat-item">
+                        <div class="stat-number">$2B+</div>
+                        <div class="stat-label">Operations Under Mgmt</div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Dashboards Deployed</div>
                     </div>
                 </div>
             </div>
@@ -656,8 +1486,41 @@
         <!-- Philosophy -->
         <div class="philosophy-compact" style="margin-top: 16px;">
             <h3>Product Philosophy</h3>
-            <p>I don't build products that can be replaced. I build autonomous systems with compounding intelligence where each customer multiplies value for all others. Traditional product leaders optimize for feature velocity—I optimize for unit economics that improve with scale and create moats measured in years of institutional memory. The difference between good and exceptional product leadership isn't shipping faster—it's building systems that become irreplaceable.</p>
+            <p>I architect autonomous healthcare systems where intelligence compounds across every clinical interaction. Unlike traditional PM approaches focused on feature velocity, I build platforms that learn from every transaction—transforming manual workflows into predictive engines that reduce operational burden while improving clinical outcomes. My products don't just assist users; they create defensive moats through institutional memory, turning healthcare data into actionable intelligence that compounds value with scale. The measure of exceptional product leadership isn't shipping speed—it's engineering systems that become essential clinical infrastructure, impossible to replace.</p>
         </div>
     </div>
+
+    <script>
+        // Animate numbers on scroll
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.impact-value, .kpi-value, .stat-number').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
 </body>
 </html>
